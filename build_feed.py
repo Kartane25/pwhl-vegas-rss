@@ -137,8 +137,8 @@ def build():
             continue
         used_guids.add(guid)
         if guid not in saved:
-            saved[guid] = a['date'].isoformat()
-            print('NEW:', a['title'])
+    saved[guid] = now.isoformat()
+    print('NEW:', a['title'])
         item = ET.SubElement(channel, 'item')
         add(item, 'title', a['title'])
         add(item, 'link', url)
