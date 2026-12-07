@@ -161,6 +161,16 @@ def build():
         if body:
             add(item, f'{{{CONTENT}}}encoded', body)
         print('OK:', a['title'])
+    items = channel.findall('item')
+    items.sort(
+        key=lambda item: email.utils.parsedate_to_datetime(
+            item.findtext('pubDate')
+        ),
+        reverse=True
+    )
+    for item in items:
+        channel.remove(item)
+        channel.append(item)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     ET.indent(rss, space='  ')
     temporary = OUT.with_suffix('.tmp')
