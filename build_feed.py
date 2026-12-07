@@ -136,8 +136,13 @@ def build():
         if guid in used_guids:
             continue
         used_guids.add(guid)
-        if guid not in saved:
-            saved[guid] = now.isoformat()
+        if guid not in saved:    
+            latest = max(stamp(value) for value in saved.values())
+            article_time = max(
+                now.replace(microsecond=0),
+                latest.replace(microsecond=0) + dt.timedelta(seconds=1)
+            )
+            saved[guid] = article_time.isoformat()
             print('NEW:', a['title'])
         item = ET.SubElement(channel, 'item')
         add(item, 'title', a['title'])
